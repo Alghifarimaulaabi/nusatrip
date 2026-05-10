@@ -90,7 +90,7 @@ class Destinasipage extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      Navigator.pushNamed(context, AppRoutes.bookingPage);
+                      Navigator.pushNamed(context, AppRoutes.bookingPage, arguments: item);
                     },
                     child: Text("Pesan Sekarang", style: TextStyle(fontSize: 12)),
                   ),

@@ -9,6 +9,15 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   bool isLogin = true;
   final _formKey = GlobalKey<FormState>();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _addressController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _addressController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +99,7 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 20),
                   // Email
                   TextFormField(
+                    controller: _emailController,
                     decoration: const InputDecoration(
                       hintText: "Masukan Email Atau No Telepon",
                       prefixIcon: Icon(Icons.person),
@@ -104,6 +114,7 @@ class _LoginPageState extends State<LoginPage> {
                   Visibility(
                     visible: !isLogin,
                     child: TextFormField(
+                      controller: _addressController,
                       decoration: const InputDecoration(
                         hintText: "Masukan alamat",
                         prefixIcon: Icon(Icons.home),
@@ -152,7 +163,16 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        Navigator.pushNamed(context, AppRoutes.firstPage);
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.firstPage,
+                          arguments: {
+                            'name': _emailController.text,
+                            'address': _addressController.text.isEmpty
+                                ? "Belum diisi"
+                                : _addressController.text,
+                          },
+                        );
                       }
                     },
                     child: Text(isLogin ? "Masuk" : "Daftar"),

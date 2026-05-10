@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pemesanan_tiket/routes/routes.dart';
+import 'history_page.dart';
+import 'search_page.dart';
+import 'profile_page.dart';
 
 class Firstpage extends StatefulWidget {
   const Firstpage({super.key});
@@ -77,9 +80,9 @@ class _FirstpageState extends State<Firstpage> {
   }
 
   void _onScroll() {
-    if (_scrollController.offset > 150 && !_isScrolled) {
+    if (_scrollController.offset > 50 && !_isScrolled) {
       setState(() => _isScrolled = true);
-    } else if (_scrollController.offset <= 150 && _isScrolled) {
+    } else if (_scrollController.offset <= 50 && _isScrolled) {
       setState(() => _isScrolled = false);
     }
   }
@@ -95,93 +98,145 @@ class _FirstpageState extends State<Firstpage> {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    String username = args?['name'] ?? "Guest";
+    String address = args?['address'] ?? "Belum diisi";
+
     return Scaffold(
       backgroundColor: const Color(0xFFF1F1F1),
-      body: CustomScrollView(
-        controller: _scrollController,
-        slivers: [
-          // SliverAppBar dengan gambar background, search bar dan profil sticky
-          SliverAppBar(
-            expandedHeight: 280,
-            automaticallyImplyLeading: false,
-            pinned: true,
-            backgroundColor: _isScrolled ? Colors.white : Colors.transparent,
-            elevation: _isScrolled ? 4 : 0,
-            flexibleSpace: Stack(
-              fit: StackFit.expand,
-              children: [
-                // Background image
-                Image.asset(
-                  'assets/images/swis.jpeg',
-                  fit: BoxFit.cover,
-                ),
-
-                // Overlay gelap
-                Container(color: Colors.black.withOpacity(0.3)),
-
-                // 🔥 SEARCH BAR + PROFILE DI PALING ATAS
-                SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 10),
-                    child: Row(
+      body: _selectedIndex == 0
+          ? CustomScrollView(
+              controller: _scrollController,
+              slivers: [
+                // SliverAppBar dengan gambar background, search bar dan profil sticky
+                SliverAppBar(
+                  expandedHeight: 100,
+                  automaticallyImplyLeading: false,
+                  pinned: true,
+                  backgroundColor: Colors.white,
+                  elevation: _isScrolled ? 3 : 0,
+                  flexibleSpace: FlexibleSpaceBar(
+                    background: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        Expanded(
-                          child: Container(
-                            height: 50,
-                            decoration: BoxDecoration(
-                              color: _isScrolled
-                                  ? Colors.white
-                                  : Colors.white.withOpacity(0.95),
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: _isScrolled
-                                  ? [
-                                      BoxShadow(
-                                        color: Colors.black.withOpacity(0.1),
-                                        blurRadius: 8,
-                                      )
-                                    ]
-                                  : [],
-                            ),
-                            child: const TextField(
-                              decoration: InputDecoration(
-                                hintText: 'Cari destinasi atau tiket...',
-                                prefixIcon: Icon(Icons.search),
-                                border: InputBorder.none,
-                                contentPadding:
-                                    EdgeInsets.symmetric(vertical: 14),
+                        // Background image - only visible when not fully scrolled
+                        Opacity(
+                          opacity: _isScrolled ? 0.0 : 1.0,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.asset(
+                                'assets/images/swis.jpeg',
+                                fit: BoxFit.cover,
+                              ),
+                              Container(color: Colors.black.withOpacity(0.3)),
+                            ],
+                          ),
+                        ),
+                        // Header content
+                        SafeArea(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 10),
+                            child: SingleChildScrollView(
+                              physics: const NeverScrollableScrollPhysics(),
+                              child: Row(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 20,
+                                    backgroundColor: Colors.grey,
+                                    backgroundImage:
+                                        AssetImage('assets/images/kazuha.jpeg'),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          "Halo, $username!",
+                                          style: TextStyle(
+                                            color: _isScrolled
+                                                ? Colors.black87
+                                                : Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        Text(
+                                          "Mau liburan kemana?",
+                                          style: TextStyle(
+                                            color: _isScrolled
+                                                ? Colors.black54
+                                                : Colors.white70,
+                                            fontSize: 11,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: _isScrolled
+                                          ? Colors.grey.withOpacity(0.1)
+                                          : Colors.white.withOpacity(0.2),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: IconButton(
+                                      constraints: const BoxConstraints(),
+                                      padding: const EdgeInsets.all(8),
+                                      icon: Icon(Icons.search,
+                                          size: 20,
+                                          color: _isScrolled
+                                              ? Colors.black87
+                                              : Colors.white),
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => SearchPage(
+                                              accommodations: _accommodations,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        CircleAvatar(
-                          radius: 24,
-                          backgroundColor: Colors.grey,
-                          backgroundImage:
-                              AssetImage('assets/images/kazuha.jpeg'),
                         ),
                       ],
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
 
-          SliverToBoxAdapter(
-            child: Column(
-              children: [
-                _buildTimeToTravelCard(),
-                _buildTransportSection(),
-                const SizedBox(height: 30),
-                _buildAccommodationSection(),
-                const SizedBox(height: 80),
+                SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      _buildTimeToTravelCard(),
+                      _buildTransportSection(),
+                      const SizedBox(height: 30),
+                      _buildAccommodationSection(),
+                      const SizedBox(height: 80),
+                    ],
+                  ),
+                ),
               ],
-            ),
-          ),
-        ],
-      ),
+            )
+          : _selectedIndex == 1
+              ? HistoryPage()
+              : ProfilePage(
+                  initialName: username,
+                  initialAddress: address,
+                ),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
@@ -450,7 +505,14 @@ class _FirstpageState extends State<Firstpage> {
                       ],
                     ),
                     ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        final Map<String, String> item = {
+                          "title": accommodation['name'],
+                          "price": accommodation['price'],
+                          "image": accommodation['image'],
+                        };
+                        Navigator.pushNamed(context, AppRoutes.bookingPage, arguments: item);
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFFF6B35),
                         foregroundColor: Colors.white,
