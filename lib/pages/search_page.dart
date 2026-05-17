@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../routes/routes.dart';
+import '../models/wishlist.dart';
 
 class SearchPage extends StatefulWidget {
   final List<Map<String, dynamic>> accommodations;
@@ -100,19 +101,58 @@ class _SearchPageState extends State<SearchPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(20), topRight: Radius.circular(20)),
-            child: Image.asset(
-              accommodation['image'],
-              height: 150,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+                child: Image.asset(
+                  accommodation['image'],
                   height: 150,
-                  color: Colors.grey[300],
-                  child: const Icon(Icons.image_not_supported, size: 50)),
-            ),
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                      height: 150,
+                      color: Colors.grey[300],
+                      child: const Icon(Icons.image_not_supported, size: 50)),
+                ),
+              ),
+              Positioned(
+                top: 10,
+                right: 10,
+                child: InkWell(
+                  onTap: () {
+                    setState(() {
+                      toggleWishlist(accommodation);
+                    });
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          isInWishlist(accommodation['name'])
+                              ? 'Ditambahkan ke wishlist'
+                              : 'Dihapus dari wishlist'
+                        ),
+                        duration: const Duration(seconds: 1),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.9),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      isInWishlist(accommodation['name'])
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      color: Colors.red,
+                      size: 20,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
           Padding(
             padding: const EdgeInsets.all(12),

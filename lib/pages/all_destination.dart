@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:pemesanan_tiket/routes/routes.dart';
+import '../models/wishlist.dart';
 
-class Destinasipage extends StatelessWidget {
+class Destinasipage extends StatefulWidget {
+  @override
+  _DestinasipageState createState() => _DestinasipageState();
+}
+
+class _DestinasipageState extends State<Destinasipage> {
   final List<Map<String, String>> data = [
     {
       "image": "assets/images/kazuha.jpeg",
@@ -60,13 +66,53 @@ class Destinasipage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-                      item["image"]!,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                    ),
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.asset(
+                          item["image"]!,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          height: double.infinity,
+                        ),
+                      ),
+                      Positioned(
+                        top: 5,
+                        right: 5,
+                        child: InkWell(
+                          onTap: () {
+                            setState(() {
+                              toggleWishlist(item);
+                            });
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  isInWishlist(item["title"]!)
+                                      ? 'Ditambahkan ke wishlist'
+                                      : 'Dihapus dari wishlist'
+                                ),
+                                duration: const Duration(seconds: 1),
+                              ),
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.9),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              isInWishlist(item["title"]!)
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: Colors.red,
+                              size: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 SizedBox(height: 5),

@@ -5,6 +5,8 @@ class Booking {
   final String phoneNumber;
   final String date;
   final String ticketCount;
+  final String transportMethod;
+  final String paymentMethod;
 
   Booking({
     required this.destinationName,
@@ -13,6 +15,8 @@ class Booking {
     required this.phoneNumber,
     required this.date,
     required this.ticketCount,
+    required this.transportMethod,
+    required this.paymentMethod,
   });
 }
 

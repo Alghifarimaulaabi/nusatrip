@@ -3,6 +3,8 @@ import 'package:pemesanan_tiket/routes/routes.dart';
 import 'history_page.dart';
 import 'search_page.dart';
 import 'profile_page.dart';
+import 'wishlist_page.dart';
+import '../models/wishlist.dart';
 
 class Firstpage extends StatefulWidget {
   const Firstpage({super.key});
@@ -233,10 +235,12 @@ class _FirstpageState extends State<Firstpage> {
             )
           : _selectedIndex == 1
               ? HistoryPage()
-              : ProfilePage(
-                  initialName: username,
-                  initialAddress: address,
-                ),
+              : _selectedIndex == 2
+                  ? WishlistPage()
+                  : ProfilePage(
+                      initialName: username,
+                      initialAddress: address,
+                    ),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
@@ -247,8 +251,8 @@ class _FirstpageState extends State<Firstpage> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
           BottomNavigationBarItem(icon: Icon(Icons.history), label: 'Riwayat'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.account_box), label: 'Profil'),
+          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'Wishlist'),
+          BottomNavigationBarItem(icon: Icon(Icons.account_box), label: 'Profil'),
         ],
       ),
     );
@@ -452,19 +456,58 @@ class _FirstpageState extends State<Firstpage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(20), topRight: Radius.circular(20)),
-            child: Image.asset(
-              accommodation['image'],
-              height: 150,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+                child: Image.asset(
+                  accommodation['image'],
                   height: 150,
-                  color: Colors.grey[300],
-                  child: const Icon(Icons.image_not_supported, size: 50)),
-            ),
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                      height: 150,
+                      color: Colors.grey[300],
+                      child: const Icon(Icons.image_not_supported, size: 50)),
+                ),
+              ),
+              Positioned(
+                top: 10,
+                right: 10,
+                child: InkWell(
+                  onTap: () {
+                    setState(() {
+                      toggleWishlist(accommodation);
+                    });
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          isInWishlist(accommodation['name'])
+                              ? 'Ditambahkan ke wishlist'
+                              : 'Dihapus dari wishlist'
+                        ),
+                        duration: const Duration(seconds: 1),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.9),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      isInWishlist(accommodation['name'])
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      color: Colors.red,
+                      size: 20,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
           Padding(
             padding: const EdgeInsets.all(12),
