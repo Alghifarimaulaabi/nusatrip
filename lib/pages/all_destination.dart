@@ -29,6 +29,31 @@ class _DestinasipageState extends State<Destinasipage> {
       "title": "Bandung",
       "price": "Rp 300.000"
     },
+    {
+      "image": "assets/images/travel.webp",
+      "title": "Bandung",
+      "price": "Rp 300.000"
+    },
+    {
+      "image": "assets/images/travel.webp",
+      "title": "Bandung",
+      "price": "Rp 300.000"
+    },
+    {
+      "image": "assets/images/travel.webp",
+      "title": "Bandung",
+      "price": "Rp 300.000"
+    },
+    {
+      "image": "assets/images/travel.webp",
+      "title": "Bandung",
+      "price": "Rp 300.000"
+    },
+    {
+      "image": "assets/images/travel.webp",
+      "title": "Bandung",
+      "price": "Rp 300.000"
+    },
   ];
 
   @override
